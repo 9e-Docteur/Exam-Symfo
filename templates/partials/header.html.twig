@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-md bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ path('homepage') }}">      <img src="{{ asset('images/logo.webp') }}" alt="Loris Motorsport" class="img-brand">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="navbarOffcanvasLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                {% set currentRoute = app.request.attributes.get('_route') %}
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a
+                            class="nav-link px-3 rounded-pill fw-medium {{ currentRoute == 'homepage' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
+                            href="{{ path('homepage') }}"
+                            {% if currentRoute == 'homepage' %}aria-current="page"{% endif %}
+                        >
+                            Accueil
+                        </a>
+                    </li>
+                    {# <li class="nav-item">
+                        <a
+                            class="nav-link px-3 rounded-pill fw-medium {{ currentRoute starts with 'ads_' and currentRoute != 'ads_create' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
+                            href="{{ path('ads_index') }}"
+                        >
+                            Nos annonces
+                        </a>
+                    </li> #}
+                </ul>
+                <form class="d-flex gap-2" role="search">
+                    <input class="form-control" type="search" placeholder="Chercher une voiture" aria-label="Search"/>
+                    <button class="btn btn-secondary" type="submit" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>

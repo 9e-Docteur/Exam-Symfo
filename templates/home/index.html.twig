@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le garage de Loris - Bienvenue{% endblock %}
+
+{% block body %}
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{{ asset('images/cars/bmw_car_1.webp') }}" class="d-block img-banner" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="{{ asset('images/cars/bmw_car_2.webp') }}" class="d-block img-banner" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="{{ asset('images/cars/bmw_car_3.webp') }}" class="d-block img-banner" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="row p-5">
+            <div class="col">
+                <h1>Loris Motorsport</h1>
+                <p>Votre garage de voiture civil et sportif préférez.</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis voluptate itaque ab dignissimos similique, totam consectetur eveniet velit ratione amet voluptas veritatis repellat distinctio dicta facere iusto? Modi, a ex.</p>
+            </div>
+            <div class="col">
+                <img src="{{ asset('images/loris_motorsport.png') }}" class="img-fluid rounded-5" alt="BMW M5 G90 devant le garage Loris Motorsport">
+            </div>
+        </div>
+
+        <div class="row p-5">
+            <div class="col">
+                <img src="{{ asset('images/loris_working.png') }}" class="img-fluid rounded-5" alt="Mécanicien qui travaille sur une BM">
+
+            </div>
+            <div class="col">
+                <h1>Une expertise reconnu</h1>
+                <p>+15 ans d'expérience dans le monde de BMW, avec des mécaniciens surentrainé et prêt à relever tout les défis. Trouver des voitures en tout genre de chez BMW, de la plus banale à la plus sportive. Trouver celle qui vous convient ! Neuf ou reconditionner ?</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
