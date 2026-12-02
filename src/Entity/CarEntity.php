@@ -63,7 +63,7 @@ class CarEntity
     #[ORM\OneToMany(targetEntity: CarGallery::class, mappedBy: 'car', orphanRemoval: true)]
     private Collection $images;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     public function __construct()

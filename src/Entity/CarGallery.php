@@ -17,6 +17,9 @@ class CarGallery
     #[ORM\JoinColumn(nullable: false)]
     private ?CarEntity $car = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $filename = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -30,6 +33,18 @@ class CarGallery
     public function setCar(?CarEntity $car): static
     {
         $this->car = $car;
+
+        return $this;
+    }
+
+    public function getFilename(): ?string
+    {
+        return $this->filename;
+    }
+
+    public function setFilename(string $filename): static
+    {
+        $this->filename = $filename;
 
         return $this;
     }

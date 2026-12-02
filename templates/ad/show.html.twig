@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le garage de Loris - {{ ad.marque }} {{ ad.modele }}{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+
+        <a href="{{ path('ads_index') }}" class="text-dark small">← Retour aux annonces</a>
+
+        <div class="row g-5 mt-1">
+            {# Colonne gauche : images #}
+            <div class="col-12 col-lg-7">
+                <img
+                    src="{{ asset('uploads/cars/' ~ ad.cover) }}"
+                    class="img-fluid rounded-4 w-100 mb-3"
+                    alt="{{ ad.marque }} {{ ad.modele }}"
+                >
+
+                {% if ad.images is not empty %}
+                    <div class="row g-2">
+                        {% for image in ad.images %}
+                            <div class="col-4 col-md-3">
+                                <a href="{{ asset('uploads/cars/' ~ image.filename) }}" target="_blank">
+                                    <img
+                                        src="{{ asset('uploads/cars/' ~ image.filename) }}"
+                                        class="img-fluid rounded-3 img-thumb"
+                                        alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
+                                    >
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Colonne droite : infos #}
+            <div class="col-12 col-lg-5">
+                <h1>{{ ad.marque }} {{ ad.modele }}</h1>
+                <p class="display-6 fw-bold">{{ ad.price|number_format(0, ',', ' ') }} €</p>
+
+                <table class="table">
+                    <tr><th>Année</th><td>{{ ad.firstYear }}</td></tr>
+                    <tr><th>Kilométrage</th><td>{{ ad.km|number_format(0, ',', ' ') }} km</td></tr>
+                    <tr><th>Puissance</th><td>{{ ad.puissance }} ch</td></tr>
+                    <tr><th>Cylindrée</th><td>{{ ad.cyl }} cm³</td></tr>
+                    <tr><th>Transmission</th><td>{{ ad.transmission.value|capitalize }}</td></tr>
+                    <tr>
+                        <th>Carburant</th>
+                        <td>{{ ad.carburant|map(c => c.value|capitalize)|join(', ') }}</td>
+                    </tr>
+                    <tr><th>Propriétaires</th><td>{{ ad.nbOwners }}</td></tr>
+                </table>
+
+                <h2 class="h5">Description</h2>
+                <p>{{ ad.description|nl2br }}</p>
+
+                <h2 class="h5">Options</h2>
+                <p>{{ ad.options|nl2br }}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

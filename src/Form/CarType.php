@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\CarEntity;
+use App\Enum\Carburant;
+use App\Enum\Trans;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints as Assert;
+
+
+class CarType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('marque', TextType::class, ['label' => "Marque"])
+            ->add('modele', TextType::class, ['label' => 'Modèle'])
+            ->add('km', IntegerType::class, ['label' => 'Kilométrage'])
+            ->add('price', MoneyType::class, ['label' => 'Prix', 'currency' => 'EUR'])
+            ->add('nb_owners', IntegerType::class, ['label' => 'Nombre de propriétaires'])
+            ->add('cyl', IntegerType::class, ['label' => 'Cylindrée (cm³)'])
+            ->add('puissance', IntegerType::class, ['label' => 'Puissance (ch)'])
+            ->add('carburant', EnumType::class, [
+                'class' => Carburant::class,
+                'multiple' => true,   // Note : tableau → plusieurs choix
+                'expanded' => true,   // cases à cocher
+            ])
+            ->add('first_year', TextType::class, ['label' => "Année de mise en circulation"])
+            ->add('transmission', EnumType::class, [
+                'class' => Trans::class,
+                'label' => 'Transmission',
+            ])->add('description', TextType::class, ['label' => "Description"])
+            ->add('options', TextType::class, ['label' => "Options"])
+
+            ->add('coverFile', FileType::class, [
+                'label' => 'Image de couverture',
+                'mapped' => false,
+                'constraints' => [new Assert\Image(maxSize: '5M')],
+            ])
+            ->add('galleryFiles', FileType::class, [
+                'label' => 'Galerie',
+                'mapped' => false,
+                'required' => false,
+                'multiple' => true,
+                'constraints' => [new Assert\All(new Assert\Image(maxSize: '5M'))],
+            ]);;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => CarEntity::class,
+        ]);
+    }
+}
