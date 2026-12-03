@@ -30,4 +30,7 @@ return [
     'bootstrap' => ['version' => '5.3.9'],
     '@popperjs/core' => ['version' => '2.11.8'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
+    '@fortawesome/fontawesome-free' => ['version' => '7.3.1'],
+    '@fortawesome/fontawesome-free/css/fontawesome.min.css' => ['version' => '7.3.1', 'type' => 'css'],
+    'bootstrap-icons/font/bootstrap-icons.css' => ['version' => '1.13.2', 'type' => 'css'],
 ];

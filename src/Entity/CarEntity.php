@@ -9,6 +9,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: CarEntityRepository::class)]
 class CarEntity
@@ -55,12 +57,16 @@ class CarEntity
     private ?string $options = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\Url(
+        message: 'The cover must be a valid URL.',
+    )]
     private ?string $cover = null;
 
-    /**
+        /**
      * @var Collection<int, CarGallery>
      */
     #[ORM\OneToMany(targetEntity: CarGallery::class, mappedBy: 'car', orphanRemoval: true)]
+    #[Assert\Valid()]
     private Collection $images;
 
     #[ORM\Column(length: 255, unique: true)]

@@ -8,6 +8,6 @@
 import './styles/app.css';
 import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');

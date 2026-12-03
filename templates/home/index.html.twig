@@ -52,5 +52,26 @@
                 <p>+15 ans d'expérience dans le monde de BMW, avec des mécaniciens surentrainé et prêt à relever tout les défis. Trouver des voitures en tout genre de chez BMW, de la plus banale à la plus sportive. Trouver celle qui vous convient ! Neuf ou reconditionner ?</p>
             </div>
         </div>
+
+        <h1>Nos dernières annonces</h1>
+        <p>Retrouvez nos dernières annonces de voitures disponibles.</p>
+        <div class="row">
+            {% for ad in ads|slice(0, 3) %}
+                {{ include('ad/_ad.html.twig', {'ad': ad}) }}
+            {% else %}
+                <p>Aucune annonce trouvée</p>
+            {% endfor %}
+        </div>
+          {% if ads|length > 3 %}
+        <div class="col">
+            <div class="card h-100 text-center justify-content-center">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                    <h5 class="card-title">+{{ ads|length - 3 }} autres</h5>
+                    <p class="card-text">Voir toutes les annonces</p>
+                    <a href="{{ path('ads_index') }}" class="btn btn-primary">Tout voir</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
     </div>
 {% endblock %}

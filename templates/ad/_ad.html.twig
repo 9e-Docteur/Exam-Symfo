@@ -1,8 +1,32 @@
 {% set url = path('ads_show', {'slug': ad.slug}) %}
 <div class="col-12 col-md-6 col-lg-4">
-    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden ad-card">
-        <div class="position-relative overflow-hidden">
+    <div class="card" style="width: 18rem;">
+        {% if "http" in ad.cover%}
+            <img src="{{ ad.cover }}" class="card-img-top" alt="...">
+        {% else %}
+            <img src="{{ asset('images/cars/' ~ ad.cover) }}" class="card-img-top" alt="...">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title">{{ ad.marque }} - {{ ad.modele }}</h5>
+            <p class="card-text">{{ ad.description }}</p>
 
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th scope="row"><i class="bi bi-speedometer"></i> Kilométrage</th>
+                        <td>{{ ad.getKm }} km</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><i class="bi bi-tag"></i> Prix</th>
+                        <td><span class="badge text-bg-success">{{ ad.price }} €</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            
+            <a href="{{ url }}" class="btn btn-primary">Voir <i class="bi bi-arrow-up-right-square-fill"></i></a>
         </div>
     </div>
 </div>
