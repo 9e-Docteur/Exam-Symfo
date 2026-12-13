@@ -32,11 +32,14 @@ class CarType extends AbstractType
                 'class' => Carburant::class,
                 'multiple' => true,   // Note : tableau → plusieurs choix
                 'expanded' => true,   // cases à cocher
+                'choice_label' => fn(Carburant $carburant) => $carburant->label(),
             ])
             ->add('first_year', IntegerType::class, ['label' => "Année de mise en circulation"])
             ->add('transmission', EnumType::class, [
                 'class' => Trans::class,
                 'label' => 'Transmission',
+                'choice_label' => fn(Trans $trans) => $trans->label(),
+                'placeholder' => 'Choisir une transmission'
             ])->add('description', TextType::class, ['label' => "Description"])
             ->add('options', TextType::class, ['label' => "Options"])
 
