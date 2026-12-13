@@ -31,15 +31,23 @@
                             Ventes
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a
-                            class="nav-link px-3 rounded-pill fw-medium {{ currentRoute == 'ads_new' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
-                            href="{{ path('ads_new') }}"
-                            {% if currentRoute == 'ads_new' %}aria-current="page"{% endif %}
-                        >
-                            Ajouter une annonce
-                        </a>
-                    </li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a
+                                class="nav-link px-3 rounded-pill fw-medium {{ currentRoute == 'ads_new' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
+                                href="{{ path('ads_new') }}"
+                                {% if currentRoute == 'ads_new' %}aria-current="page"{% endif %}
+                            >
+                                Ajouter une annonce
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_logout') }}">Déconnexion ({{ app.user.email }})</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">Connexion</a></li>
+                    {% endif %}
                     {# <li class="nav-item">
                         <a
                             class="nav-link px-3 rounded-pill fw-medium {{ currentRoute starts with 'ads_' and currentRoute != 'ads_create' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
