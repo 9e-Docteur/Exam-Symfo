@@ -21,48 +21,89 @@ class CarEntity
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'La marque ne peut pas être vide.')]
+    #[Assert\Length(min: 2, max: 255)]
     private ?string $marque = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le modèle ne peut pas être vide.')]
+    #[Assert\Length(min: 1, max: 255)]
     private ?string $modele = null;
 
     #[ORM\Column]
+    #[Assert\PositiveOrZero(
+        message: 'Le kilométrage ne peut pas être négatif.'
+    )]
+    // J'ai pas mis Assert\NotNull au cas ou si le garage a une voiture neuf avec 0 km
     private ?int $km = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(
+        message: 'Le prix ne peut pas être vide.'
+    )]
+    #[Assert\Positive]
     private ?float $price = null;
 
     #[ORM\Column(type: Types::SMALLINT)]
+    #[Assert\Positive(
+        message: 'Le nombre de propriétaires doit être positif.'
+    )]
     private ?int $nb_owners = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(
+        message: 'Le nombre de cylindres ne peut pas être vide.'
+    )]
+    #[Assert\Positive(
+        message: 'Le nombre de cylindres doit être positif.'
+    )]
     private ?int $cyl = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(
+        message: 'La puissance ne peut pas être vide.'
+    )]
+    #[Assert\Positive(
+        message: 'La puissance doit être positive.'
+    )]
     private ?int $puissance = null;
 
     #[ORM\Column(type: Types::SIMPLE_ARRAY, enumType: Carburant::class)]
+    #[Assert\Count(min: 1, minMessage: 'Choisis au moins un carburant.')]
     private array $carburant = [];
 
     #[ORM\Column]
+    #[Assert\NotNull(
+        message: 'L\'année de mise en circulation ne peut pas être vide.'
+    )]
+    #[Assert\Range(min: 1900, max: 2026)]
     private ?int $first_year = null;
 
     #[ORM\Column(enumType: Trans::class)]
+    #[Assert\NotNull(
+        message: 'La transmission ne peut pas être vide.'
+    )]
     private ?Trans $transmission = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'La description ne peut pas être vide.')]
+    #[Assert\Length(min: 20, max: 255)]
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\Length(max: 255)]
     private ?string $options = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Url(
-        message: 'The cover must be a valid URL.',
+    #[Assert\NotNull(message: 'L\'image de couverture ne peut pas être vide.')]
+    #[Assert\Image(
+        maxSize: '5M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        mimeTypesMessage: 'Le fichier doit être une image valide (JPEG, PNG ou WebP).',
     )]
     private ?string $cover = null;
 
-        /**
+    /**
      * @var Collection<int, CarGallery>
      */
     #[ORM\OneToMany(targetEntity: CarGallery::class, mappedBy: 'car', orphanRemoval: true)]
