@@ -1,6 +1,9 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Le garage de Loris - {{ ad.marque }} {{ ad.modele }}{% endblock %}
+{% block og_title %}{{ ad.marque }} {{ ad.modele }} | Loris Motorsport{% endblock %}
+{% block og_description %}{{ ad.firstYear }} - {{ ad.km }} km - {{ ad.price }} €{% endblock %}
+{% block og_image %}{{ absolute_url(asset('uploads/cars/' ~ ad.cover)) }}{% endblock %}
 
 {% block body %}
     <div class="container py-5">
