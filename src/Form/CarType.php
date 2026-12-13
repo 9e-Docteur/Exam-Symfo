@@ -33,7 +33,7 @@ class CarType extends AbstractType
                 'multiple' => true,   // Note : tableau → plusieurs choix
                 'expanded' => true,   // cases à cocher
             ])
-            ->add('first_year', TextType::class, ['label' => "Année de mise en circulation"])
+            ->add('first_year', IntegerType::class, ['label' => "Année de mise en circulation"])
             ->add('transmission', EnumType::class, [
                 'class' => Trans::class,
                 'label' => 'Transmission',
@@ -43,7 +43,10 @@ class CarType extends AbstractType
             ->add('coverFile', FileType::class, [
                 'label' => 'Image de couverture',
                 'mapped' => false,
-                'constraints' => [new Assert\Image(maxSize: '5M')],
+                'constraints' => [
+                    new Assert\NotNull(message: 'L\'image de couverture est obligatoire.'),
+                    new Assert\Image(maxSize: '5M'),
+                ],
             ])
             ->add('galleryFiles', FileType::class, [
                 'label' => 'Galerie',

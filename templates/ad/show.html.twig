@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Le garage de Loris - {{ ad.marque }} {{ ad.modele }}{% endblock %}
+{% block title %}Loris Motorsport - {{ ad.marque }} {{ ad.modele }}{% endblock %}
 {% block og_title %}{{ ad.marque }} {{ ad.modele }} | Loris Motorsport{% endblock %}
 {% block og_description %}{{ ad.firstYear }} - {{ ad.km }} km - {{ ad.price }} €{% endblock %}
-{% block og_image %}{{ absolute_url(asset('uploads/cars/' ~ ad.cover)) }}{% endblock %}
+{% block og_image %}{{ ad.cover starts with 'http' ? ad.cover : absolute_url(asset('uploads/cars/' ~ ad.cover)) }}{% endblock %}
 
 {% block body %}
     <div class="container py-5">
@@ -14,9 +14,9 @@
             {# Colonne gauche : images #}
             <div class="col-12 col-lg-7">
                 {% if "http" in ad.cover %}
-                    <img src="{{ ad.cover }}" class="card-img-top" alt="...">
+                    <img src="{{ ad.cover }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
                 {% else %}
-                    <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="...">
+                    <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
                 {% endif %}
 
                 {% if ad.images is not empty %}

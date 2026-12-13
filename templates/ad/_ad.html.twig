@@ -2,9 +2,9 @@
 <div class="col-12 col-md-6 col-lg-4">
     <div class="card" style="width: 18rem;">
         {% if "http" in ad.cover %}
-            <img src="{{ ad.cover }}" class="card-img-top" alt="...">
+            <img src="{{ ad.cover }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
         {% else %}
-            <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="...">
+            <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
         {% endif %}
         <div class="card-body">
             <h5 class="card-title">{{ ad.marque }} - {{ ad.modele }}</h5>

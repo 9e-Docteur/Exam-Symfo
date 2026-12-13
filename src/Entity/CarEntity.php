@@ -34,7 +34,9 @@ class CarEntity
     #[Assert\PositiveOrZero(
         message: 'Le kilométrage ne peut pas être négatif.'
     )]
-    // J'ai pas mis Assert\NotNull au cas ou si le garage a une voiture neuf avec 0 km
+    #[Assert\NotNull(
+        message: 'Le kilométrage ne peut pas être vide.'
+    )]
     private ?int $km = null;
 
     #[ORM\Column]
@@ -47,6 +49,9 @@ class CarEntity
     #[ORM\Column(type: Types::SMALLINT)]
     #[Assert\Positive(
         message: 'Le nombre de propriétaires doit être positif.'
+    )]
+    #[Assert\NotNull(
+        message: 'Le nombre de propriétaires ne peut pas être vide.'
     )]
     private ?int $nb_owners = null;
 
@@ -92,15 +97,10 @@ class CarEntity
 
     #[ORM\Column(length: 255)]
     #[Assert\Length(max: 255)]
+    #[Assert\NotBlank(message: 'Les options ne peuvent pas être vides.')]
     private ?string $options = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotNull(message: 'L\'image de couverture ne peut pas être vide.')]
-    #[Assert\Image(
-        maxSize: '5M',
-        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-        mimeTypesMessage: 'Le fichier doit être une image valide (JPEG, PNG ou WebP).',
-    )]
     private ?string $cover = null;
 
     /**
