@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Loris Motorsport - Page introuvable{% endblock %}
+
+{% block body %}
+    <div class="container py-5 text-center">
+        <h1 class="display-1 fw-bold">404</h1>
+        <p class="fs-4">Oups, cette page n'existe pas (ou plus).</p>
+        <p class="text-muted">L'annonce a peut-être été vendue ou supprimée.</p>
+
+        <a href="{{ path('homepage') }}" class="btn btn-primary">Retour à l'accueil</a>
+        <a href="{{ path('ads_index') }}" class="btn btn-outline-primary">Voir nos voitures</a>
+        <br>
+        <img src="http://api-404.lorispopulaire.be/" alt="Image humoristique pour la page d'erreur 404" class="mt-4 img-fluid rounded-3" style="max-width: 600px;">
+
+    </div>
+{% endblock %}
