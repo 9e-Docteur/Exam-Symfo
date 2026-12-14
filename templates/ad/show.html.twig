@@ -13,7 +13,7 @@
         <div class="row g-5 mt-1">
             {# Colonne gauche : images #}
             <div class="col-12 col-lg-7">
-                    <img src="{{ asset(ad.imageSRC) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
+                    <img src="{{ asset(ad.imageSRC) }}" class="img-16x9 card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
 
                 {% if ad.images is not empty %}
                     <div class="row g-2 mt-2">
@@ -22,7 +22,7 @@
                                     <a href="{{ asset(image.imageSRC) }}" target="_blank" rel="noopener">
                                         <img
                                             src="{{ asset(image.imageSRC) }}"
-                                            class="img-fluid rounded-3 img-thumb"
+                                            class="img-16x9 img-fluid rounded-3 img-thumb"
                                             alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
                                         >
                                     </a>
