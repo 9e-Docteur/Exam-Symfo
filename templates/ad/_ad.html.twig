@@ -4,7 +4,7 @@
         <img src="{{ ad.imageSRC }}" class="img-16x9 card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
         <div class="card-body">
             <h5 class="card-title">{{ ad.marque }} - {{ ad.modele }}</h5>
-            <p class="card-text">{{ ad.description }}</p>
+            <p class="card-text">{{ ad.description|u.truncate(80, "...") }}</p>
 
             <table class="table">
                 <tbody>
