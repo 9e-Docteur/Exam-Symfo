@@ -68,13 +68,8 @@ class CarType extends AbstractType
                 'constraints' => [new Assert\All(new Assert\Image(maxSize: '10M'))],
             ]);;
 
-            if($isEdit){
-                $builder->add('deleteCover', CheckboxType::class, [
-                'label' => 'Supprimer cette cover',
-                'mapped' => false,
-                'required' => false,
-            ])
-            ->add('deleteImages', EntityType::class, [
+        if ($isEdit) {
+            $builder->add('deleteImages', EntityType::class, [
                 'class' => CarGallery::class,
                 'choices' => $options['data']->getImages()->toArray(),
                 'choice_label' => false,
@@ -83,7 +78,7 @@ class CarType extends AbstractType
                 'mapped' => false,
                 'required' => false,
             ]);
-            }
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void

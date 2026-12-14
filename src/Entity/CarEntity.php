@@ -57,12 +57,9 @@ class CarEntity
     private ?int $nb_owners = null;
 
     #[ORM\Column]
-    #[Assert\NotNull(
-        message: 'Le nombre de cylindres ne peut pas être vide.'
-    )]
-    #[Assert\Positive(
-        message: 'Le nombre de cylindres doit être positif.'
-    )]
+    // 0 = voiture électrique (pas de cylindrée)
+    #[Assert\NotNull(message: 'La cylindrée ne peut pas être vide (0 pour une électrique).')]
+    #[Assert\PositiveOrZero(message: 'La cylindrée ne peut pas être négative.')]
     private ?int $cyl = null;
 
     #[ORM\Column]
@@ -82,7 +79,7 @@ class CarEntity
     #[Assert\NotNull(
         message: 'L\'année de mise en circulation ne peut pas être vide.'
     )]
-    #[Assert\Range(min: 1900, max: 2026)]
+    #[Assert\Range(min: 1900, max: 2100, notInRangeMessage: 'L\'année de mise en circulation doit être comprise entre {{ min }} et {{ max }}.')]
     private ?int $first_year = null;
 
     #[ORM\Column(enumType: Trans::class)]
@@ -325,11 +322,16 @@ class CarEntity
         return $this;
     }
 
-    public function getImageSRC() : ?string
+    public function getImageSRC(): ?string
     {
-        if(str_starts_with($this->cover, "http")) {
+        if ($this->cover === null) {
+            return null;
+        }
+
+        if (str_starts_with($this->cover, 'http')) {
             return $this->cover;
         }
+
         return '/uploads/cars/' . $this->cover;
     }
 }

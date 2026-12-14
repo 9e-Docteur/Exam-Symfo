@@ -12,7 +12,7 @@
         <meta name="description" content="Loris Motorsport est un garage spécialisé dans la vente de voitures BMW, offrant une expertise reconnue et des annonces de voitures civiles et sportives.">
 
         <meta property="og:title" content="{% block og_title %}Loris Motorsport{% endblock %}">
-        <meta property="og:description" content="{% block og_description %}Vente de voitures neuve et d'occasion.{% endblock %}">
+        <meta property="og:description" content="{% block og_description %}Vente de voitures neuves et d'occasion.{% endblock %}">
         <meta property="og:image" content="{% block og_image %}{{ absolute_url(asset('web-app-manifest-512x512.png')) }}{% endblock %}">
         <meta property="og:url" content="{{ app.request.uri }}">
 
@@ -34,7 +34,7 @@
     <body>
         {% include "partials/header.html.twig" %}
 
-         {% for label, messages in app.flashes %}
+        {% for label, messages in app.flashes %}
             {% for message in messages %}
                 <div class="container mt-4 alert alert-{{ label }}">
                     {{ message }}
@@ -45,8 +45,6 @@
 
         {# {% include "partials/footer.html.twig" %} #}
 
-        <footer>
-            {% include "partials/footer.html.twig" %}
-        </footer>
+        {% include "partials/footer.html.twig" %}
     </body>
 </html>

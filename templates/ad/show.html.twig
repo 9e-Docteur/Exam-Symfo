@@ -2,7 +2,7 @@
 
 {% block title %}Loris Motorsport - {{ ad.marque }} {{ ad.modele }}{% endblock %}
 {% block og_title %}{{ ad.marque }} {{ ad.modele }} | Loris Motorsport{% endblock %}
-{% block og_description %}{{ ad.firstYear }} - {{ ad.km }} km - {{ ad.price }} €{% endblock %}
+{% block og_description %}{{ ad.firstYear }} - {{ ad.km|number_format(0, ',', ' ') }} km - {{ ad.price|number_format(0, ',', ' ') }} €{% endblock %}
 {% block og_image %}{{ absolute_url(asset(ad.imageSRC)) }}{% endblock %}
 
 {% block body %}

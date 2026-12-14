@@ -83,7 +83,6 @@ final class AdController extends AbstractController
         #[MapEntity(mapping: ['slug' => 'slug'])] CarEntity $ad,
         Request $request,
         EntityManagerInterface $em,
-        SluggerInterface $slugger,
         FileUploader $uploader
     ): Response {
         $form = $this->createForm(CarType::class, $ad, [
@@ -92,17 +91,13 @@ final class AdController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $ad->setSlug($slugger->slug($ad->getMarque() . ' ' . $ad->getModele() . ' ' . uniqid())->lower());
 
-            // Cover
+            // Cover : remplacée seulement si un nouveau fichier est envoyé
             $coverFile = $form->get('coverFile')->getData();
-
-            if ($form->get('deleteCover')->getData() || $coverFile) {
-                $uploader->remove($ad->getCover());
-            }
-
             if ($coverFile) {
+                $oldCover = $ad->getCover();
                 $ad->setCover($uploader->upload($coverFile));
+                $uploader->remove($oldCover); // supprime l'ancien fichier après le nouvel upload réussi
             }
 
             // Galerie : suppression des images cochées
@@ -121,6 +116,9 @@ final class AdController extends AbstractController
 
             $em->flush();
 
+            $this->addFlash('success', 'Annonce modifiée !');
+
+
             return $this->redirectToRoute('ads_show', ['slug' => $ad->getSlug()]);
         }
 
@@ -130,14 +128,31 @@ final class AdController extends AbstractController
         ]);
     }
 
+    /**
+     * Supprime une annonce, sa galerie et ses fichiers images (admin uniquement).
+     *
+     * @param CarEntity              $ad       Annonce trouvée via son slug (404 si inexistante)
+     * @param Request                $request  Requête POST contenant le jeton CSRF
+     * @param EntityManagerInterface $em       Sert à supprimer l'annonce en base
+     * @param FileUploader           $uploader Sert à supprimer les fichiers du disque
+     *
+     * @return Response Redirection vers la liste des annonces
+     */
     #[Route('/ads/{slug}/delete', name: "ads_delete")]
     #[IsGranted('ROLE_ADMIN')]
     public function delete(
         #[MapEntity(mapping: ['slug' => 'slug'])] CarEntity $ad,
-        EntityManagerInterface $em
+        EntityManagerInterface $em,
+        FileUploader $uploader
     ): Response {
         $em->remove($ad);
         $em->flush();
+
+        $uploader->remove($ad->getCover());
+        foreach ($ad->getImages() as $image) {
+            $uploader->remove($image->getFilename());
+        }
+
         $this->addFlash('success', 'Annonce supprimée !');
 
         return $this->redirectToRoute('ads_index');

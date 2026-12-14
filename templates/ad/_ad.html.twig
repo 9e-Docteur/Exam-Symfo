@@ -10,12 +10,12 @@
                 <tbody>
                     <tr>
                         <th scope="row"><i class="bi bi-speedometer"></i> Kilométrage</th>
-                        <td>{{ ad.getKm }} km</td>
+                        <td>{{ ad.km|number_format(0, ',', ' ') }} km</td>
                     </tr>
 
                     <tr>
                         <th scope="row"><i class="bi bi-tag"></i> Prix</th>
-                        <td><span class="badge text-bg-success">{{ ad.price }} €</span></td>
+                        <td><span class="badge text-bg-success">{{ ad.price|number_format(0, ',', ' ') }} €</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -24,11 +24,11 @@
 
             <a href="{{ url }}" class="btn btn-primary">Voir <i class="bi bi-arrow-up-right-square-fill"></i></a>
             {% if is_granted('ROLE_ADMIN') %}
-                        <a href="{{ path('ads_edit', {'slug': ad.slug}) }}" class="btn btn-warning">Modifier</a>
+                <a href="{{ path('ads_edit', {'slug': ad.slug}) }}" class="btn btn-warning">Modifier</a>
 
-                        <a href="{{ path('ads_delete', {'slug': ad.slug}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?');">Supprimer</a>
-    
-                    {% endif %}
+                <a href="{{ path('ads_delete', {'slug': ad.slug}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?');">Supprimer</a>
+
+            {% endif %}
         </div>
     </div>
 </div>
