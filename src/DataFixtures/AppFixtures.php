@@ -27,7 +27,7 @@ class AppFixtures extends Fixture
         $admin = new User();
         $admin->setEmail('admin@myepse.be');
         $admin->setRoles(['ROLE_ADMIN']);
-        $admin->setPassword($this->hasher->hashPassword($admin, 'admin'));
+        $admin->setPassword($this->hasher->hashPassword($admin, 'LorisEstLeMeilleur'));
         $manager->persist($admin);
 
 
