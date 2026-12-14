@@ -18,3 +18,8 @@
     object-fit: cover;
     object-position: center;
 }
+
+.img-modal {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
