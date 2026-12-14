@@ -33,15 +33,15 @@
     </head>
     <body>
         {% include "partials/header.html.twig" %}
-        {% block body %}{% endblock %}
 
-        {% for label, messages in app.flashes %}
+         {% for label, messages in app.flashes %}
             {% for message in messages %}
-                <div class="alert alert-{{ label }}">
+                <div class="container alert alert-{{ label }}">
                     {{ message }}
                 </div>
             {% endfor %}
         {% endfor %}
+        {% block body %}{% endblock %}
 
         {# {% include "partials/footer.html.twig" %} #}
 
