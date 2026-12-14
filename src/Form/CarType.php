@@ -3,9 +3,12 @@
 namespace App\Form;
 
 use App\Entity\CarEntity;
+use App\Entity\CarGallery;
 use App\Enum\Carburant;
 use App\Enum\Trans;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -20,6 +23,13 @@ class CarType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $isEdit = $options['is_edit'] ?? false;
+
+        $coverConstraints = [new Assert\Image(maxSize: '10M')];
+        if (!$isEdit) {
+            $coverConstraints[] = new Assert\NotNull(message: 'L\'image de couverture est obligatoire.');
+        }
+
         $builder
             ->add('marque', TextType::class, ['label' => "Marque"])
             ->add('modele', TextType::class, ['label' => 'Modèle'])
@@ -46,24 +56,43 @@ class CarType extends AbstractType
             ->add('coverFile', FileType::class, [
                 'label' => 'Image de couverture',
                 'mapped' => false,
-                'constraints' => [
-                    new Assert\NotNull(message: 'L\'image de couverture est obligatoire.'),
-                    new Assert\Image(maxSize: '5M'),
-                ],
+                'required' => !$isEdit,
+                'constraints' => $coverConstraints,
+                'help' => $isEdit ? 'Laissez vide pour conserver l\'image actuelle.' : null,
             ])
             ->add('galleryFiles', FileType::class, [
                 'label' => 'Galerie',
                 'mapped' => false,
                 'required' => false,
                 'multiple' => true,
-                'constraints' => [new Assert\All(new Assert\Image(maxSize: '5M'))],
+                'constraints' => [new Assert\All(new Assert\Image(maxSize: '10M'))],
             ]);;
+
+            if($isEdit){
+                $builder->add('deleteCover', CheckboxType::class, [
+                'label' => 'Supprimer cette cover',
+                'mapped' => false,
+                'required' => false,
+            ])
+            ->add('deleteImages', EntityType::class, [
+                'class' => CarGallery::class,
+                'choices' => $options['data']->getImages()->toArray(),
+                'choice_label' => false,
+                'multiple' => true,
+                'expanded' => true,
+                'mapped' => false,
+                'required' => false,
+            ]);
+            }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => CarEntity::class,
+            'is_edit' => false,
         ]);
+
+        $resolver->setAllowedTypes('is_edit', 'bool');
     }
 }

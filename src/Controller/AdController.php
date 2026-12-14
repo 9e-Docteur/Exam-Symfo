@@ -76,4 +76,70 @@ final class AdController extends AbstractController
             'ad' => $ad
         ]);
     }
+
+    #[Route('/ads/{slug}/edit', name: "ads_edit")]
+    #[IsGranted('ROLE_ADMIN')]
+    public function edit(
+        #[MapEntity(mapping: ['slug' => 'slug'])] CarEntity $ad,
+        Request $request,
+        EntityManagerInterface $em,
+        SluggerInterface $slugger,
+        FileUploader $uploader
+    ): Response {
+        $form = $this->createForm(CarType::class, $ad, [
+            'is_edit' => true
+        ]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $ad->setSlug($slugger->slug($ad->getMarque() . ' ' . $ad->getModele() . ' ' . uniqid())->lower());
+
+            // Cover
+            $coverFile = $form->get('coverFile')->getData();
+
+            if ($form->get('deleteCover')->getData() || $coverFile) {
+                $uploader->remove($ad->getCover());
+            }
+
+            if ($coverFile) {
+                $ad->setCover($uploader->upload($coverFile));
+            }
+
+            // Galerie : suppression des images cochées
+            foreach ($form->get('deleteImages')->getData() as $image) {
+                $uploader->remove($image->getFilename());
+                $ad->removeImage($image);
+            }
+
+            // Galerie
+            foreach ($form->get('galleryFiles')->getData() as $file) {
+                $image = new CarGallery();
+                $image->setFilename($uploader->upload($file));
+                $ad->addImage($image);
+                $em->persist($image);
+            }
+
+            $em->flush();
+
+            return $this->redirectToRoute('ads_show', ['slug' => $ad->getSlug()]);
+        }
+
+        return $this->render('ad/edit.html.twig', [
+            'form' => $form,
+            'ad' => $ad
+        ]);
+    }
+
+    #[Route('/ads/{slug}/delete', name: "ads_delete")]
+    #[IsGranted('ROLE_ADMIN')]
+    public function delete(
+        #[MapEntity(mapping: ['slug' => 'slug'])] CarEntity $ad,
+        EntityManagerInterface $em
+    ): Response {
+        $em->remove($ad);
+        $em->flush();
+        $this->addFlash('success', 'Annonce supprimée !');
+
+        return $this->redirectToRoute('ads_index');
+    }
 }

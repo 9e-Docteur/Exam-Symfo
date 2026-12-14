@@ -3,7 +3,7 @@
 {% block title %}Loris Motorsport - {{ ad.marque }} {{ ad.modele }}{% endblock %}
 {% block og_title %}{{ ad.marque }} {{ ad.modele }} | Loris Motorsport{% endblock %}
 {% block og_description %}{{ ad.firstYear }} - {{ ad.km }} km - {{ ad.price }} €{% endblock %}
-{% block og_image %}{{ ad.cover starts with 'http' ? ad.cover : absolute_url(asset('uploads/cars/' ~ ad.cover)) }}{% endblock %}
+{% block og_image %}{{ absolute_url(asset(ad.imageSRC)) }}{% endblock %}
 
 {% block body %}
     <div class="container py-5">
@@ -13,31 +13,19 @@
         <div class="row g-5 mt-1">
             {# Colonne gauche : images #}
             <div class="col-12 col-lg-7">
-                {% if "http" in ad.cover %}
-                    <img src="{{ ad.cover }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
-                {% else %}
-                    <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
-                {% endif %}
+                    <img src="{{ asset(ad.imageSRC) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
 
                 {% if ad.images is not empty %}
                     <div class="row g-2 mt-2">
                         {% for image in ad.images %}
                             <div class="col-4 col-md-3">
-                                {% if image.filename starts with 'http' %}
-                                    <a href="{{ image.filename }}" target="_blank" rel="noopener">
+                                    <a href="{{ asset(image.imageSRC) }}" target="_blank" rel="noopener">
                                         <img
-                                            src="{{ image.filename }}"
+                                            src="{{ asset(image.imageSRC) }}"
                                             class="img-fluid rounded-3 img-thumb"
                                             alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
                                         >
                                     </a>
-                                {% else %}
-                                    <img
-                                        src="{{ asset('uploads/cars/' ~ image.filename) }}"
-                                        class="img-fluid rounded-3 img-thumb"
-                                        alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
-                                    >
-                                {% endif %}
                             </div>
                         {% endfor %}
                     </div>
@@ -61,6 +49,11 @@
                     </tr>
                     <tr><th>Propriétaires</th><td>{{ ad.nbOwners }}</td></tr>
                 </table>
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('ads_edit', {'slug': ad.slug}) }}" class="btn btn-warning">Modifier</a>
+                    <a href="{{ path('ads_delete', {'slug': ad.slug}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?');">Supprimer</a>
+                {% endif %}
 
                 <h2 class="h5">Description</h2>
                 <p>{{ ad.description|nl2br }}</p>

@@ -11,6 +11,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
+use function PHPUnit\Framework\containsEqual;
 
 #[ORM\Entity(repositoryClass: CarEntityRepository::class)]
 class CarEntity
@@ -322,5 +323,13 @@ class CarEntity
         $this->slug = $slug;
 
         return $this;
+    }
+
+    public function getImageSRC() : ?string
+    {
+        if(str_starts_with($this->cover, "http")) {
+            return $this->cover;
+        }
+        return '/uploads/cars/' . $this->cover;
     }
 }
