@@ -12,7 +12,7 @@ final class HomeController extends AbstractController
     /**
      * Affiche la page d'acceuil
      * @param CarEntityRepository $carRepository (Repo des voitures)
-     * @return void Response page HTML rendu par twig (home/index.html.twig)
+     * @return Response Page HTML rendue par Twig (home/index.html.twig)
      */
     #[Route('/', name: 'homepage')]
     public function index(CarEntityRepository $carRepository): Response

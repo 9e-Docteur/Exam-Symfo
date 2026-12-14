@@ -21,7 +21,7 @@ final class AdController extends AbstractController
     /**
      * Affichage de la page vente
      * @param CarEntityRepository $repo Repo pour récupérer les annonces
-     * @return void rendu HTML de la page twig (ad/index.html.twig)
+     * @return Response Rendu HTML de la page Twig (ad/index.html.twig)
      */
     #[Route('/ads', name: 'ads_index')]
     public function index(CarEntityRepository $repo): Response
@@ -39,7 +39,7 @@ final class AdController extends AbstractController
      * @param EntityManagerInterface $em sert à enregistrer l'annonce et ses images
      * @param SluggerInterface $slugger Génère un slug lisilble pour l'URL à partir de la marque et du modèle et un uniqid pour éviter les doublons
      * @param FileUploader $uploader Déplace les fichiers uploadés dans le dossier public/uploads/cars et convertit les fichiers HEIC en JPEG si nécéssaire
-     * @return void Formulaire traité et redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
+     * @return Response Formulaire traité et redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
      */
     #[Route('/ads/new', name: "ads_new")]
     #[IsGranted('ROLE_ADMIN')]
@@ -83,7 +83,7 @@ final class AdController extends AbstractController
      * Affiche la fiche détaillé d'une voiture avec sa galerie d'images
      * La voiture est retrouvée automatiquement grâce au slug de l'URL (404 si le slug n'existe pas)
      * @param CarEntity $ad Voiture correspondant au slug fourni par #[MapEntity]
-     * @return void retourne la page HTML de l'annonce (ad/show.html.twig)
+     * @return Response Page HTML de l'annonce (ad/show.html.twig)
      */
     #[Route('/ads/{slug}', name: "ads_show")]
     public function show(
@@ -102,7 +102,7 @@ final class AdController extends AbstractController
      * @param Request $request Requête HTTP contenant les données du formulaire
      * @param EntityManagerInterface $em Sert à enregistrer les modifications de l'annonce et ses images
      * @param FileUploader $uploader Upload des nouvelles images et suppression des anciennes si nécessaire
-     * @return void redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
+     * @return Response Redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
      */
     #[Route('/ads/{slug}/edit', name: "ads_edit")]
     #[IsGranted('ROLE_ADMIN')]
