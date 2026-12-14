@@ -1,11 +1,7 @@
 {% set url = path('ads_show', {'slug': ad.slug}) %}
 <div class="col-12 col-md-6 col-lg-4">
     <div class="card" style="width: 18rem;">
-        {% if "http" in ad.cover %}
-            <img src="{{ ad.cover }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
-        {% else %}
-            <img src="{{ asset('uploads/cars/' ~ ad.cover) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
-        {% endif %}
+        <img src="{{ ad.imageSRC }}" class="img-16x9 card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
         <div class="card-body">
             <h5 class="card-title">{{ ad.marque }} - {{ ad.modele }}</h5>
             <p class="card-text">{{ ad.description }}</p>

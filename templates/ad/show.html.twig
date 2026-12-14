@@ -13,19 +13,33 @@
         <div class="row g-5 mt-1">
             {# Colonne gauche : images #}
             <div class="col-12 col-lg-7">
-                    <img src="{{ asset(ad.imageSRC) }}" class="card-img-top" alt="{{ ad.marque }} {{ ad.modele }}">
+                <button
+                    type="button"
+                    class="p-0 border-0 bg-transparent w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#galleryModal"
+                    data-slide="0"
+                >
+                    <img src="{{ asset(ad.imageSRC) }}" class="img-16x9 rounded-3" alt="{{ ad.marque }} {{ ad.modele }}">
+                </button>
 
                 {% if ad.images is not empty %}
                     <div class="row g-2 mt-2">
                         {% for image in ad.images %}
                             <div class="col-4 col-md-3">
-                                    <a href="{{ asset(image.imageSRC) }}" target="_blank" rel="noopener">
-                                        <img
-                                            src="{{ asset(image.imageSRC) }}"
-                                            class="img-fluid rounded-3 img-thumb"
-                                            alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
-                                        >
-                                    </a>
+                                <button
+                                    type="button"
+                                    class="p-0 border-0 bg-transparent w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#galleryModal"
+                                    data-slide="{{ loop.index }}"
+                                >
+                                    <img
+                                        src="{{ asset(image.imageSRC) }}"
+                                        class="img-16x9 rounded-3 img-thumb"
+                                        alt="Photo {{ loop.index }} - {{ ad.marque }} {{ ad.modele }}"
+                                    >
+                                </button>
                             </div>
                         {% endfor %}
                     </div>
@@ -60,6 +74,42 @@
 
                 <h2 class="h5">Options</h2>
                 <p>{{ ad.options|nl2br }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white" id="galleryModalLabel">{{ ad.marque }} {{ ad.modele }}</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="galleryCarousel" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ asset(ad.imageSRC) }}" class="d-block w-100 img-modal" alt="Cover">
+                            </div>
+                            {% for image in ad.images %}
+                                <div class="carousel-item">
+                                    <img src="{{ asset(image.imageSRC) }}" class="d-block w-100 img-modal" alt="Photo {{ loop.index }}">
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        {% if ad.images is not empty %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Précédent</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Suivant</span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
