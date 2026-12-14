@@ -9,6 +9,16 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
 {
+    /**
+     * Affiche le formulaire de connexion.
+     *
+     * Le traitement du POST (vérification email + mot de passe) est intercepté par le firewall ;
+     * cette action affiche seulement le formulaire, la dernière erreur et le dernier email saisi.
+     *
+     * @param AuthenticationUtils $authenticationUtils Fournit la dernière erreur et le dernier identifiant saisi
+     *
+     * @return Response Page HTML rendue depuis security/login.html.twig
+     */
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
@@ -24,6 +34,14 @@ class SecurityController extends AbstractController
         ]);
     }
 
+    /**
+     * Route de déconnexion.
+     *
+     * Cette méthode n'est jamais exécutée : la requête est interceptée par la clé « logout »
+     * du firewall, qui détruit la session puis redirige.
+     *
+     * @throws \LogicException Si la méthode est appelée (le firewall est mal configuré)
+     */
     #[Route(path: '/logout', name: 'app_logout')]
     public function logout(): void
     {

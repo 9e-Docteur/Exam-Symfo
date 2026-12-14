@@ -18,6 +18,11 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 
 final class AdController extends AbstractController
 {
+    /**
+     * Affichage de la page vente
+     * @param CarEntityRepository $repo Repo pour récupérer les annonces
+     * @return void rendu HTML de la page twig (ad/index.html.twig)
+     */
     #[Route('/ads', name: 'ads_index')]
     public function index(CarEntityRepository $repo): Response
     {
@@ -28,6 +33,14 @@ final class AdController extends AbstractController
         ]);
     }
 
+    /**
+     * Affiche et traite le formulaire d'ajout d'une voiture. Protéger pour que seul les admins ont accès grâce à IsGranted
+     * @param Request $request Requête HTTP contenant les données du formulaire
+     * @param EntityManagerInterface $em sert à enregistrer l'annonce et ses images
+     * @param SluggerInterface $slugger Génère un slug lisilble pour l'URL à partir de la marque et du modèle et un uniqid pour éviter les doublons
+     * @param FileUploader $uploader Déplace les fichiers uploadés dans le dossier public/uploads/cars et convertit les fichiers HEIC en JPEG si nécéssaire
+     * @return void Formulaire traité et redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
+     */
     #[Route('/ads/new', name: "ads_new")]
     #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $em, SluggerInterface $slugger, FileUploader $uploader): Response
@@ -66,8 +79,12 @@ final class AdController extends AbstractController
         ]);
     }
 
-
-
+    /**
+     * Affiche la fiche détaillé d'une voiture avec sa galerie d'images
+     * La voiture est retrouvée automatiquement grâce au slug de l'URL (404 si le slug n'existe pas)
+     * @param CarEntity $ad Voiture correspondant au slug fourni par #[MapEntity]
+     * @return void retourne la page HTML de l'annonce (ad/show.html.twig)
+     */
     #[Route('/ads/{slug}', name: "ads_show")]
     public function show(
         #[MapEntity(mapping: ['slug' => 'slug'])] CarEntity $ad
@@ -77,6 +94,16 @@ final class AdController extends AbstractController
         ]);
     }
 
+    /**
+     * Affiche et traite le formulaire de modif d'une voiture (protégé pour admin avec isGranted)
+     *
+     * Cover remplacé uniquement si un fichier a été envoyé pour le cover. L'ancien est supprimer. Images de galerie cochées sont supprimées, nouvelles ajoutées;
+     * @param CarEntity $ad Voiture correspondant au slug fourni par #[MapEntity]
+     * @param Request $request Requête HTTP contenant les données du formulaire
+     * @param EntityManagerInterface $em Sert à enregistrer les modifications de l'annonce et ses images
+     * @param FileUploader $uploader Upload des nouvelles images et suppression des anciennes si nécessaire
+     * @return void redirection vers la page de l'annonce si succès, sinon affichage du formulaire avec erreurs
+     */
     #[Route('/ads/{slug}/edit', name: "ads_edit")]
     #[IsGranted('ROLE_ADMIN')]
     public function edit(
@@ -131,10 +158,10 @@ final class AdController extends AbstractController
     /**
      * Supprime une annonce, sa galerie et ses fichiers images (admin uniquement).
      *
-     * @param CarEntity              $ad       Annonce trouvée via son slug (404 si inexistante)
-     * @param Request                $request  Requête POST contenant le jeton CSRF
-     * @param EntityManagerInterface $em       Sert à supprimer l'annonce en base
-     * @param FileUploader           $uploader Sert à supprimer les fichiers du disque
+     * @param CarEntity $ad Annonce trouvée via son slug (404 si inexistante)
+     * @param Request $request Requête POST contenant le jeton CSRF
+     * @param EntityManagerInterface $em Sert à supprimer l'annonce en base
+     * @param FileUploader $uploader Sert à supprimer les fichiers du disque
      *
      * @return Response Redirection vers la liste des annonces
      */

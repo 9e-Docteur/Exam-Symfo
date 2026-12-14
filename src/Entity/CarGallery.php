@@ -49,16 +49,24 @@ class CarGallery
         return $this;
     }
 
+    /**
+     * Retourne le chemin de l'image de galerie, utilisable dans un attribut src.
+     *
+     * - URL externe (commence par « http », ex : fixtures) : renvoyée telle quelle.
+     * - Fichier uploadé : préfixé par le dossier uploads/cars/.
+     *
+     * @return string|null Chemin ou URL de l'image, null si aucun nom de fichier n'est défini
+     */
     public function getImageSRC(): ?string
-{
-    if ($this->filename === null) {
-        return null;
-    }
+    {
+        if ($this->filename === null) {
+            return null;
+        }
 
-    if (str_starts_with($this->filename, 'http')) {
-        return $this->filename;
-    }
+        if (str_starts_with($this->filename, 'http')) {
+            return $this->filename;
+        }
 
-    return 'uploads/cars/' . $this->filename;
-}
+        return 'uploads/cars/' . $this->filename;
+    }
 }

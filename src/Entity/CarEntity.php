@@ -322,6 +322,14 @@ class CarEntity
         return $this;
     }
 
+    /**
+     * Retourne le chemin de l'image de couverture, utilisable dans un attribut src.
+     *
+     * - URL externe (commence par « http », ex : fixtures) : renvoyée telle quelle.
+     * - Fichier uploadé : préfixé par le dossier /uploads/cars/.
+     *
+     * @return string|null Chemin ou URL de la cover, null si aucune cover n'est définie
+     */
     public function getImageSRC(): ?string
     {
         if ($this->cover === null) {
