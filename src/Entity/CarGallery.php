@@ -48,4 +48,17 @@ class CarGallery
 
         return $this;
     }
+
+    public function getImageSRC(): ?string
+{
+    if ($this->filename === null) {
+        return null;
+    }
+
+    if (str_starts_with($this->filename, 'http')) {
+        return $this->filename;
+    }
+
+    return 'uploads/cars/' . $this->filename;
+}
 }

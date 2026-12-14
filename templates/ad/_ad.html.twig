@@ -27,6 +27,12 @@
 
 
             <a href="{{ url }}" class="btn btn-primary">Voir <i class="bi bi-arrow-up-right-square-fill"></i></a>
+            {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('ads_edit', {'slug': ad.slug}) }}" class="btn btn-warning">Modifier</a>
+
+                        <a href="{{ path('ads_delete', {'slug': ad.slug}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?');">Supprimer</a>
+    
+                    {% endif %}
         </div>
     </div>
 </div>

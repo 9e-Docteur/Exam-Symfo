@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une annonce{% endblock %}
+
+{% block body %}
+    <h1>Modifier une annonce</h1>
+
+    <div class="container">
+        {{ form_start(form) }}
+
+        {# 1. Tous les champs sauf cover et galerie #}
+        {% for child in form %}
+            {% if child.vars.name not in ['coverFile', 'galleryFiles', 'deleteCover', 'deleteImages'] %}
+                {{ form_row(child) }}
+            {% endif %}
+        {% endfor %}
+
+        {# 2. Upload cover, puis cover actuelle #}
+        {{ form_row(form.coverFile) }}
+        {% if ad.cover %}
+            <div class="mb-4">
+                <p class="text-muted small mb-1">Cover actuelle :</p>
+                <img
+                    src="{{ asset(ad.imageSRC) }}"
+                    alt="{{ ad.marque }} {{ ad.modele }}"
+                    class="img-thumbnail d-block mb-2"
+                    style="max-width: 300px"
+                >
+                {{ form_row(form.deleteCover) }}
+            </div>
+        {% else %}
+            {% do form.deleteCover.setRendered %}
+        {% endif %}
+
+        {# 3. Upload galerie, puis galerie actuelle #}
+        {{ form_row(form.galleryFiles) }}
+        {% if ad.images is not empty %}
+            <div class="mb-4">
+                <p class="text-muted small mb-1">Galerie actuelle (cocher pour supprimer) :</p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% for child in form.deleteImages %}
+                        {% set image = ad.images|filter(i => i.id == child.vars.value)|first %}
+                        <div class="text-center">
+                            <label for="{{ child.vars.id }}">
+                                <img
+                                    src="{{ asset(image.imageSRC) }}"
+                                    alt="Image galerie"
+                                    class="img-thumbnail d-block mb-1"
+                                    style="width: 150px; height: 100px; object-fit: cover"
+                                >
+                            </label>
+                            {{ form_widget(child) }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            {% do form.deleteImages.setRendered %}
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
