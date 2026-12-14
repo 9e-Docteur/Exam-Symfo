@@ -36,7 +36,7 @@
 
          {% for label, messages in app.flashes %}
             {% for message in messages %}
-                <div class="container alert alert-{{ label }}">
+                <div class="container mt-4 alert alert-{{ label }}">
                     {{ message }}
                 </div>
             {% endfor %}
