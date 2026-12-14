@@ -53,6 +53,8 @@ final class FileUploader
         $image->setImageFormat('jpeg');
         $image->setImageCompressionQuality(85);
         $image->stripImage();
+        (new Filesystem())->mkdir($this->targetDirectory);
+
         $image->writeImage($this->targetDirectory . '/' . $name);
         $image->clear();
 
